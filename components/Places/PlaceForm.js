@@ -1,0 +1,50 @@
+import { StyleSheet, Text, TextInput, View, ScrollView } from 'react-native';
+import { useState } from 'react';
+import ImagePicker from './ImagePicker';
+
+// Define your Colors object or use hardcoded color values
+const Colors = {
+    primary500: '#4e0329',  // Example color
+};
+
+function PlaceForm() {
+    const [enteredTitle, setEnteredTitle] = useState('');
+
+    function changeTitleHandler(enteredText) {
+        setEnteredTitle(enteredText);
+    }
+
+    return (
+        <ScrollView style={styles.form}>
+            <View>
+                <Text style={styles.label}>Title</Text>
+                <TextInput
+                    style={styles.input}
+                    onChangeText={changeTitleHandler}
+                    value={enteredTitle}
+                />
+            </View>
+            <ImagePicker />
+        </ScrollView>
+    );
+}
+
+export default PlaceForm;
+
+const styles = StyleSheet.create({
+    form: {
+        flex: 1,
+        padding: 24,
+    },
+    label: {
+        fontWeight: 'bold',
+        marginBottom: 4,
+        color: Colors.primary500,  // Now Colors is defined
+    },
+    input: {
+        marginVertical: 8,
+        paddingHorizontal: 4,
+        paddingVertical: 8,
+        fontSize: 16,
+    },
+});
